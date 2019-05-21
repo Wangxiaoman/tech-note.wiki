@@ -1,1 +1,8 @@
-Welcome to the wiki wiki!
+# linux
+
+# Mysql
+ * [[Mysql 常用函数]]
+
+# Java
+
+# Spring
