@@ -23,7 +23,8 @@ vm.overcommit_memory = 0
 
 ## redis同步slave的时候，复制中断和无限同步问题
 
-* 相关参数
+相关参数
+
 ** client-output-buffer-limit,通过CONFIG GET *查看，可以找到客户端输出缓冲区的默认配置
 
 ```
