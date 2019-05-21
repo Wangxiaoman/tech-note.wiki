@@ -15,7 +15,10 @@ select DATE_SUB(now(),INTERVAL 1 DAY);
 ## 字符串
 * 截取
 
-substring_index(str,delim,n)   --  str：源字符串，delim：分割符，n：第几个，返回第n个分隔符之前的字符串
+```
+substring_index(str,delim,n)   
+参数说明： str：源字符串，delim：分割符，n：第几个，返回第n个分隔符之前的字符串
+```
 
 ```sql
 select substring_index( substring_index('http://www.ebrun.com/20180301/266035.shtml', '.shtml', 1),'/',-1);
