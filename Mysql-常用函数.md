@@ -25,8 +25,10 @@ select GROUP_CONCAT(id) from scene where show_type=1 and plug_site_id !='';
 — string to json
 SELECT CAST('[1,2,3]' as JSON) ;  
 SELECT CAST('{"opening":"Sicilian","variations":["pelikan","dragon","najdorf"]}' as JSON);
+
 — get value
 SELECT JSON_EXTRACT('{"opening":"Sicilian","variations":["pelikan","dragon","najdorf"]}','$.opening');
+
 — e.g
 select scene_id,help from (SELECT JSON_EXTRACT(JSON_EXTRACT(CAST( render_json as JSON),'$.articleHelper'),'$.helperPositions') as help,scene_id from scene_render ) as temp where temp.help like '%readingCount%’;
 
