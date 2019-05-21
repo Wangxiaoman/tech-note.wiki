@@ -5,7 +5,7 @@ select (length(cover_url) - length(REPLACE (cover_url, ',', '')))  from table;
 
 ## 时间处理函数
 
-```sql 
+```sql
 select FROM_UNIXTIME(1340553600)
 select UNIX_TIMESTAMP("2012-6-25 0:00:00")
 select DATE_FORMAT(now(),'%Y-%m-%d’)
@@ -15,9 +15,10 @@ select DATE_SUB(now(),INTERVAL 1 DAY)
 ## 字符串
 * 截取
 
-```sql 
+```sql
 substring_index(str,delim,n)   \ str：源字符串，delim：分割符，n：第几个，返回第n个分隔符之前的字符串
 select substring_index( substring_index('http://www.ebrun.com/20180301/266035.shtml', '.shtml', 1),'/',-1);
+```
 
 * 拼接
 ```sql
