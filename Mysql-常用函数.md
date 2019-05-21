@@ -6,10 +6,10 @@ select (length(cover_url) - length(REPLACE (cover_url, ',', '')))  from table;
 ## 时间处理函数
 
 ```sql
-select FROM_UNIXTIME(1340553600)
-select UNIX_TIMESTAMP("2012-6-25 0:00:00")
-select DATE_FORMAT(now(),'%Y-%m-%d’)
-select DATE_SUB(now(),INTERVAL 1 DAY)
+select FROM_UNIXTIME(1340553600);
+select UNIX_TIMESTAMP("2012-6-25 0:00:00");
+select DATE_FORMAT(now(),'%Y-%m-%d’);
+select DATE_SUB(now(),INTERVAL 1 DAY);
 ```
 
 ## 字符串
@@ -41,7 +41,7 @@ select scene_id,help from (SELECT JSON_EXTRACT(JSON_EXTRACT(CAST( render_json as
 
 ## 导入导出 （mysqldump）
 
-```shell
+```
 mysqldump -hbj-cdb-j894h47n.sql.tencentcdb.com -uparadigm4 -pparadigm4 -P63631 recom_free item_33 > item_33.sql
 source /path/s.sql
 ```
