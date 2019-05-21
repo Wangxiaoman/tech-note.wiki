@@ -46,6 +46,6 @@ select scene_id,help from (SELECT JSON_EXTRACT(JSON_EXTRACT(CAST( render_json as
 ## 导入导出 （mysqldump）
 
 ```
-mysqldump -hbj-cdb-j894h47n.sql.tencentcdb.com -uparadigm4 -pparadigm4 -P63631 recom_free item_33 > item_33.sql
+mysqldump -hlocalhost -uuserName -ppassword -Pport database tableName > table.sql
 source /path/s.sql
 ```
