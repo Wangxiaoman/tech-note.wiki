@@ -14,7 +14,7 @@ A collection represents a group of objects, known as its elements.  Some collect
 **含义**
 集合是用来代表一组元素，有些元素允许重复有的不允许，有些有序有些无序。
 **Collection的类图如下**
-![集合类图结构](1.png "集合类")
+[集合类图结构](images/1.png)
 
 * **Map**
 
