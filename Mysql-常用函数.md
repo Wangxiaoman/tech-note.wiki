@@ -1,6 +1,7 @@
 ## 字符串中包含某字符的数量
-
+```sql 
 select (length(cover_url) - length(REPLACE (cover_url, ',', '')))  from table;
+```
 
 ## 时间处理函数
 
