@@ -40,7 +40,7 @@ sudo nginx -s stop 停止
 ```
 ## Nginx的日志分割
 
-shell脚本如下
+shell脚本如下(contab定时调用来分割日志文件)
 ```
 BACKUP_PATH="/data1/logs/nginx"
 mv  $BACKUP_PATH/access.log  $BACKUP_PATH/access_$(date -d "yesterday" "+%Y%m%d").log
