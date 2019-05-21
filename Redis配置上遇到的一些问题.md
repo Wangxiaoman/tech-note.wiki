@@ -35,11 +35,11 @@ vm.overcommit_memory = 0
 2. 对于Pub/Sub客户端（也就是发布/订阅模式），大小限制是8M，当输出缓冲区超过8M时，会关闭连接。持续性限制是，当客户端缓冲区大小持续60秒超过2M，则关闭客户端连接；
 3. 对于slave客户端来说，大小限制是256M，持续性限制是当客户端缓冲区大小持续60秒超过64M，则关闭客户端连接。
 
-在给redis挂slave的时候，如果出现无限同步，可以配置client-output-buffer-limit slave 0 0 0，不限制缓冲区大小。
+解决方案：在给redis挂slave的时候，如果出现无限同步，可以配置client-output-buffer-limit slave 0 0 0，不限制缓冲区大小。
 
 * repl-backlog-size
 
-repl-backlog-size 是一个环形缓冲区，整个master进程中存贮，所有slave公用
+解决方案：repl-backlog-size 是一个环形缓冲区，整个master进程中存贮，所有slave公用。如果出现同步失败，将改值配置调大。
 
 ## redis启动的warning处理
 
