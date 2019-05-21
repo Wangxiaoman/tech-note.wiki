@@ -25,7 +25,7 @@ vm.overcommit_memory = 0
 
 相关参数
 
-** client-output-buffer-limit,通过CONFIG GET *查看，可以找到客户端输出缓冲区的默认配置
+* client-output-buffer-limit,通过CONFIG GET *查看，可以找到客户端输出缓冲区的默认配置
 
 ```
 167) "client-output-buffer-limit"
@@ -37,7 +37,7 @@ vm.overcommit_memory = 0
 
 在给redis挂slave的时候，如果出现无限同步，可以配置client-output-buffer-limit slave 0 0 0，不限制缓冲区大小。
 
-** repl-backlog-size
+* repl-backlog-size
 
 repl-backlog-size 是一个环形缓冲区，整个master进程中存贮，所有slave公用
 
