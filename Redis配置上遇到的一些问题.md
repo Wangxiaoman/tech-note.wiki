@@ -1,18 +1,19 @@
 ## redis数据超过服务器内存一半，RDB的时候报错
-* log如下
+
+log如下
 ```
 [1821] 10 Nov 09:59:04.086 # Can't save in background: fork: Cannot allocate memory
 [1821] 10 Nov 09:59:10.002 * 1 changes in 900 seconds. Saving...
 ```
-* 原因是linux的内核参数vm.overcommit_memory的限制
+原因是linux的内核参数vm.overcommit_memory的限制,该参数linux对于进程的内存保护机制
 
-该参数linux对于进程的内存保护机制
 ```
 vm.overcommit_memory = 0：则比较 此次请求分配的虚拟内存大小和系统当前空闲的物理内存加上swap，决定是否放行
 vm.overcommit_memory = 1，直接放行
 vm.overcommit_memory = 2：则会比较 进程所有已分配的虚拟内存加上此次请求分配的虚拟内存和系统当前的空闲物理内存加上swap，决定是否放行
 ```
-* 直接将vm.overcommit_memory设置为1，对redis在做rdb的fork进程放行
+直接将vm.overcommit_memory设置为1，对redis在做rdb的fork进程放行
+
 ```
 在/etc/sysctl.conf文件里面加入或者直接删除也可以，因为它缺省值就是0
 vm.overcommit_memory = 0
