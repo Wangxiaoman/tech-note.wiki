@@ -1,13 +1,16 @@
 ## Redis设置过期的方式
 ```
+-- 针对key值配置过期
 expire ${key} ${seconds}
 expireat ${key} ${timestamp}
 pexpire ${key} ${milliSeconds}
 pexpireat ${key} ${milliseconds-timestamp}
 
-setex ${key} ${seconds} ${value} — 字符串独有方式
+-- 字符串独有方式
+setex ${key} ${seconds} ${value} 
 
 persist ${key} — 去掉过期
+
 ttl ${key} — 查看剩余时间
 ```
 ## 常用过期策略
@@ -61,13 +64,13 @@ Redis中hz的设置：3.0之后默认为10，也就是代表定时任务每秒�
 timelimit = 1000000*ACTIVE_EXPIRE_CYCLE_SLOW_TIME_PERC/server.hz/100;  
 ```
 
-这里每秒钟的最长淘汰占用时间是固定的250ms（1000000*ACTIVE_EXPIRE_CYCLE_SLOW_TIME_PERC/100），而淘汰频率和每次淘汰的最长时间是通过hz参数控制的。 
+* 这里每秒钟的最长淘汰占用时间是固定的250ms（1000000*ACTIVE_EXPIRE_CYCLE_SLOW_TIME_PERC/100），而淘汰频率和每次淘汰的最长时间是通过hz参数控制的。 
 
-具体的淘汰过程如下：在redis.c 中的activeExpireCycle() 函数，针对每一个db都有循环，每次从db->expires（参考下面的db数据结构） 集合中获取20个key，如果超过5个（25%）过期则继续循环，直到过期key的数量小于25%，或者整个循环时间超过timelimit的最大值，则停止该秒的淘汰过程。
+* 具体的淘汰过程如下：在redis.c 中的activeExpireCycle() 函数，针对每一个db都有循环，每次从db->expires（参考下面的db数据结构） 集合中获取20个key，如果超过5个（25%）过期则继续循环，直到过期key的数量小于25%，或者整个循环时间超过timelimit的最大值，则停止该秒的淘汰过程。
 
-从分析看出，当redis的过期key不超过25%的时候，提高hz的值可以明显提高扫描key值的最小个数。假设hz为10，则一秒内最少扫描200个key（一秒调用10次*每次最少随机取出20个key），如果hz改为100，则一秒内最少扫描2000个key；另一方面，如果过期key比率超过25%，则扫描key的个数无上限，但是cpu时间每秒钟最多占用250ms。
+* 从分析看出，当redis的过期key不超过25%的时候，提高hz的值可以明显提高扫描key值的最小个数。假设hz为10，则一秒内最少扫描200个key（一秒调用10次*每次最少随机取出20个key），如果hz改为100，则一秒内最少扫描2000个key；另一方面，如果过期key比率超过25%，则扫描key的个数无上限，但是cpu时间每秒钟最多占用250ms。
 
-redis.conf(hz的配置建议在10-100之间)
+* redis.conf(hz的配置建议在10-100之间)
 ```
 # tasks to perform according to the specified "hz" value.
 #
