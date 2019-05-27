@@ -5,6 +5,7 @@
  * [[Mysql对于emoji的支持]]
 # NoSql
  * [[Redis配置上遇到的一些问题]]
+ * [[Redis的数据过期策略]]
 
 # Java
  * [[java容器]]
