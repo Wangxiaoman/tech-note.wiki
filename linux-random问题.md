@@ -13,8 +13,8 @@ recom-job在运行小物料召回的定时任务异常
 1. jmap -heap，无异常
 2. jstat -gcutil，gc无异常
 3. netstat -apn，redis、mysql连接无异常
-4. /proc/pid/fd，发现服务打开fd包含 /dev/random 随机数文件很多，因为已经在启动参数上增加了/dev/urandom
-5. jstack -l，打印线程栈，发现卡在contextTools中加密位置（SecureRandom.getSeed(12)方法上），对应下面的文章。
+4. /proc/pid/fd，发现服务打开fd一直包含几个 /dev/random 随机数文件（已经在启动参数上增加了/dev/urandom）
+5. jstack -l，打印线程栈，发现卡在contextTools中加密位置（SecureRandom.getSeed(12)方法上），对应下面的文章
 
 ## 问题定位
 * 在生成文件的时候，文件加密部分使用了SecureRandom，间接会调用linux的urandom，在调用/dev/urandom的时候，配置没有生效，而linux的/dev/random的random pool 的生成速度取决于linux的系统中断，如果获取不到，则会阻塞线程。
