@@ -14,7 +14,7 @@ A collection represents a group of objects, known as its elements.  Some collect
 **含义**
 集合是用来代表一组元素，有些元素允许重复有的不允许，有些有序有些无序。
 **Collection的类图如下**
-![集合类图结构](https://github.com/Wangxiaoman/wiki/blob/master/images/2.png)
+![集合类图结构](https://github.com/Wangxiaoman/tech-note/blob/master/images/2.png)
 
 * **Map**
 
@@ -23,7 +23,7 @@ An object that maps keys to values.  A map cannot contain duplicate keys;each ke
 **含义**
 存储KV映射，key为独立且只对应一个value。
 **Map的类图如下**
-![Map类图结构](https://github.com/Wangxiaoman/wiki/blob/master/images/1.png)
+![Map类图结构](https://github.com/Wangxiaoman/tech-note/blob/master/images/1.png)
 
 了解完Collection和Map的定义以及类图中的各类之间的关系，我们下面来实际分析下各种容器类的特性和实现方式。
 
