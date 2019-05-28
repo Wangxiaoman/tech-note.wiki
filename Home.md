@@ -1,5 +1,5 @@
 # linux
-
+ * [[linux基本操作-引自coolshell]]
 # 数据库
  * [[Mysql 常用函数]]
  * [[Mysql对于emoji的支持]]
