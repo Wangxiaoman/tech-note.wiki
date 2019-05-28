@@ -13,6 +13,7 @@
 
 # Spring
 
-# 读书
+# 读书、视频感悟
  * [[奈飞文化手册]]
  * [[零售的哲学]]
+ * [[10 morning habits geniuses use to jump start their brain]]
