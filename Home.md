@@ -6,7 +6,7 @@
 # NoSql
  * [[Redis配置上遇到的一些问题]]
  * [[Redis的数据过期策略]]
- * [[Redis需要注意的命令]]
+ * [[Redis需要注意的点]]
 
 # Java
  * [[java容器]]
