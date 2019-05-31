@@ -33,5 +33,11 @@ int expireIfNeeded(redisDb *db, robj *key) {
     server.stat_expiredkeys++;
     propagateExpire(db,key);
     return dbDelete(db,key);
-}
-```
+}```
+
+从源码可以看出，通过server.masterhost来判断，如果是redis的从库，那么不走下面的删除部分。
+
+## 解决方案
+1、升级Redis版本
+2、获取到key值之后，通过ttl判断该值是否过期
+3、避免主从的读写分离，从只做备份
