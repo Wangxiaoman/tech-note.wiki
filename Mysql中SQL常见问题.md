@@ -3,6 +3,7 @@
 * 最常用引擎：Innodb、MyISAM、Memory
 
 * 索引：
+
     Innodb：主键索引是聚簇索引（auto_increment的键必须为整形主键），二级索引叶子节点是主键ID
 
     MyISAM：主键索引非聚簇，主键索引和二级索引的叶子节点存储的都是实际数据的地址
