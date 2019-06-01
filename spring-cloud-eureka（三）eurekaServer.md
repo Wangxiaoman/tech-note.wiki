@@ -1,14 +1,14 @@
 ### 概述
 本文继续分析eureka中的EurekaServer，下图展示了client、server之间的交互关系。 
 
-![交互图](/images/eurekaServer.png)
+![交互图](https://github.com/Wangxiaoman/tech-note/blob/master/images/eurekaServer.png)
 
 - Service Provider会向Eureka Server做Register（服务注册）、Renew（服务续约）、Cancel（服务下线）等操作  
 - Eureka Server之间会做注册服务的同步，从而保证状态一致  
 - Service Consumer会向Eureka Server获取注册服务列表，并消费服务  
 - 代码分析(相关类：eurake-core 包中的ApplicationResource、PeerAwareInstanceRegistry、AbstractInstanceRegistry)  
 
-![注册方法时序图](/images/eurekaServerRegister.png)
+![注册方法时序图](https://github.com/Wangxiaoman/tech-note/blob/master/images/eurekaServerRegister.png)
 
 
 ### 1. 实例的注册入口(addInstance方法)
