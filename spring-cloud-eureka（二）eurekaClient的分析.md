@@ -217,11 +217,12 @@ boolean renew() {
 
 ### 3 总结
 
-我们可以总结一下Client服务
-1）Spring cloud的Client是对eureka中DiscoveryClient的封装； 
-2）Client与Server通过Http请求来进行交互； 
-3）Client端通过ScheduleTask来进行定时调用Http的请求来保证注册、续约、和更新服务列表的功能； 
-4）默认的Client心跳间隔为30s，失效时长为90s。 
+我们可以总结一下Client服务 
+
+1）Spring cloud的Client是对eureka中DiscoveryClient的封装；  
+2）Client与Server通过Http请求来进行交互；  
+3）Client端通过ScheduleTask来进行定时调用Http的请求来保证注册、续约、和更新服务列表的功能；  
+4）默认的Client心跳间隔为30s，失效时长为90s。  
 
 参考：
 http://didispace.com/springcloud-sourcecode-eureka/
