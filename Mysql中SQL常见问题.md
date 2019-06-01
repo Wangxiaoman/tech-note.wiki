@@ -12,8 +12,8 @@
 
 * 常用SQL的注意点：
 ```sql
-select * from table  limit 1000; -- (注意查询返回的数据量)
-select * from table  where xxx> 100 and ...; -- (注意索引的使用)
+select * from table limit 1000; -- (注意查询返回的数据量)
+select * from table where xxx> 100 and ...; -- (注意索引的使用)
 select * from table where substring(title,'a',-1) > 'a'; --（where条件后面，不要在字段上加函数进行查询）
 select * from table where a like ‘%xx%’; --（无法利用索引，like xx%可以）
 ```
