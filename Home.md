@@ -1,5 +1,9 @@
 # linux
  * [[linux基本操作-引自coolshell]]
+
+# 项目架构
+ * [[数据存储选型]]
+
 # 数据库
  * [[Mysql 常用函数]]
  * [[Mysql对于emoji的支持]]
@@ -9,6 +13,7 @@
  * [[Redis配置上遇到的一些问题]]
  * [[Redis的数据过期策略]]
  * [[Redis常见问题]]
+ * [[Redis 从库key值过期不失效问题-3.2版本以下]]
 
 # Java
  * [[java容器]]
