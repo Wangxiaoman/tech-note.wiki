@@ -3,7 +3,7 @@
 # 数据库
  * [[Mysql 常用函数]]
  * [[Mysql对于emoji的支持]]
- * [[Mysql中SQL常见问题]]
+ * [[Mysql常见优化方案]]
 
 # NoSql
  * [[Redis配置上遇到的一些问题]]
