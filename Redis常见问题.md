@@ -1,19 +1,19 @@
 ## 需要关注的命令
 * 持久化命令：save （bgsave）
 
-其中save是不会fork出子进程进行落盘的，因此不会占用额外的内存，但是缺点是会中断save过程中的请求； bgsave会fork子进程，占用额外的内存，但是不会中断当前服务。
+    其中save是不会fork出子进程进行落盘的，因此不会占用额外的内存，但是缺点是会中断save过程中的请求； bgsave会fork子进程，占用额外的内存，但是不会中断当前服务。
 
 * 查询命令：keys *
 
-此命令在key值多的时候会占用大量内存，线上环境不要使用。
+    此命令在key值多的时候会占用大量内存，线上环境不要使用。
 
 * 扫描命令：scan n
 
-n不要大于1W，有特殊需求联系运维，如果需要查找匹配类型的key，可以使用类似下面的命令，这种命令是通过连续scan的方式来遍历数据库，如果key过多可能会耗时较长，但是不会对线上服务造成过大压力。
+    n不要大于1W，有特殊需求联系运维，如果需要查找匹配类型的key，可以使用类似下面的命令，这种命令是通过连续scan的方式来遍历数据库，如果key过多可能会耗时较长，但是不会对线上服务造成过大压力。
 
-找出所有"recom:"开头的key: redis-cli --scan --pattern 'recom:*'
+    找出所有"recom:"开头的key: redis-cli --scan --pattern 'recom:*'
 
-找出所有"recom:"开头的key并删除:  redis-cli --scan --pattern 'recom:*'| xargs redis-cli DEL
+    找出所有"recom:"开头的key并删除:  redis-cli --scan --pattern 'recom:*'| xargs redis-cli DEL
 
 ## 工具使用
 * 如果使用客户端连接，比如medis，注意上面的查询框，是通过keys来实现的，尽量使用完整的key来查询
