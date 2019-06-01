@@ -22,14 +22,14 @@ CloudEurekaClient（eureka包）
 ### 2. EnableEurekaClient 注解
 
 ```java
-    @EnableDiscoveryClient
-    public @interface EnableEurekaClient
+@EnableDiscoveryClient
+public @interface EnableEurekaClient
 ```
 ### 3. EnableDiscoveryClient 注解
 
 ```java
-    Import(EnableDiscoveryClientImportSelector.class)
-    public @interface EnableDiscoveryClient
+Import(EnableDiscoveryClientImportSelector.class)
+public @interface EnableDiscoveryClient
 ```
 
 ### 4. EnableDiscoveryClientImportSelector
@@ -40,39 +40,39 @@ CloudEurekaClient（eureka包）
 #### 4.1 EnableDiscoveryClientImportSelector
 
 ```java
-    @Order(Ordered.LOWEST_PRECEDENCE - 100)
-    public class EnableDiscoveryClientImportSelector
-            extends SpringFactoryImportSelector<EnableDiscoveryClient> {
+@Order(Ordered.LOWEST_PRECEDENCE - 100)
+public class EnableDiscoveryClientImportSelector
+        extends SpringFactoryImportSelector<EnableDiscoveryClient> {
 
-        @Override
-        public String[] selectImports(AnnotationMetadata metadata) {
-            String[] imports = super.selectImports(metadata);
+    @Override
+    public String[] selectImports(AnnotationMetadata metadata) {
+        String[] imports = super.selectImports(metadata);
 
-            AnnotationAttributes attributes = AnnotationAttributes.fromMap(
-                    metadata.getAnnotationAttributes(getAnnotationClass().getName(), true));
+        AnnotationAttributes attributes = AnnotationAttributes.fromMap(
+                metadata.getAnnotationAttributes(getAnnotationClass().getName(), true));
 
-            boolean autoRegister = attributes.getBoolean("autoRegister");
+        boolean autoRegister = attributes.getBoolean("autoRegister");
 
-            if (autoRegister) {
-                List<String> importsList = new ArrayList<>(Arrays.asList(imports));
-                importsList.add("org.springframework.cloud.client.serviceregistry.AutoServiceRegistrationConfiguration");
-                imports = importsList.toArray(new String[0]);
-            }
-
-            return imports;
+        if (autoRegister) {
+            List<String> importsList = new ArrayList<>(Arrays.asList(imports));
+            importsList.add("org.springframework.cloud.client.serviceregistry.AutoServiceRegistrationConfiguration");
+            imports = importsList.toArray(new String[0]);
         }
 
-        @Override
-        protected boolean isEnabled() {
-            return new RelaxedPropertyResolver(getEnvironment()).getProperty(
-                    "spring.cloud.discovery.enabled", Boolean.class, Boolean.TRUE);
-        }
-
-        @Override
-        protected boolean hasDefaultFactory() {
-            return true;
-        }
+        return imports;
     }
+
+    @Override
+    protected boolean isEnabled() {
+        return new RelaxedPropertyResolver(getEnvironment()).getProperty(
+                "spring.cloud.discovery.enabled", Boolean.class, Boolean.TRUE);
+    }
+
+    @Override
+    protected boolean hasDefaultFactory() {
+        return true;
+    }
+}
 ```
 
 #### 4.2 SpringFactoryImportSelector
@@ -80,34 +80,34 @@ CloudEurekaClient（eureka包）
 EnableDiscoveryClientImportSelector的父类，调用SpringFactoriesLoader.loadFactoryNames加载配置文件下的类。
 
 ```java
-    @Override
-    public String[] selectImports(AnnotationMetadata metadata) {
-        if (!isEnabled()) {
-            return new String[0];
-        }
-        AnnotationAttributes attributes = AnnotationAttributes.fromMap(
-                metadata.getAnnotationAttributes(this.annotationClass.getName(), true));
-
-        Assert.notNull(attributes, "No " + getSimpleName() + " attributes found. Is "
-                + metadata.getClassName() + " annotated with @" + getSimpleName() + "?");
-
-        // Find all possible auto configuration classes, filtering duplicates
-        List<String> factories = new ArrayList<>(new LinkedHashSet<>(SpringFactoriesLoader.loadFactoryNames(this.annotationClass,    this.beanClassLoader)));
-
-        if (factories.isEmpty() && !hasDefaultFactory()) {
-            throw new IllegalStateException("Annotation @" + getSimpleName()
-                    + " found, but there are no implementations. Did you forget to include a starter?");
-        }
-
-        if (factories.size() > 1) {
-            // there should only ever be one DiscoveryClient, but there might be more than
-            // one factory
-            log.warn("More than one implementation " + "of @" + getSimpleName()
-                    + " (now relying on @Conditionals to pick one): " + factories);
-        }
-
-        return factories.toArray(new String[factories.size()]);
+@Override
+public String[] selectImports(AnnotationMetadata metadata) {
+    if (!isEnabled()) {
+        return new String[0];
     }
+    AnnotationAttributes attributes = AnnotationAttributes.fromMap(
+            metadata.getAnnotationAttributes(this.annotationClass.getName(), true));
+
+    Assert.notNull(attributes, "No " + getSimpleName() + " attributes found. Is "
+            + metadata.getClassName() + " annotated with @" + getSimpleName() + "?");
+
+    // Find all possible auto configuration classes, filtering duplicates
+    List<String> factories = new ArrayList<>(new LinkedHashSet<>(SpringFactoriesLoader.loadFactoryNames(this.annotationClass,    this.beanClassLoader)));
+
+    if (factories.isEmpty() && !hasDefaultFactory()) {
+        throw new IllegalStateException("Annotation @" + getSimpleName()
+                + " found, but there are no implementations. Did you forget to include a starter?");
+    }
+
+    if (factories.size() > 1) {
+        // there should only ever be one DiscoveryClient, but there might be more than
+        // one factory
+        log.warn("More than one implementation " + "of @" + getSimpleName()
+                + " (now relying on @Conditionals to pick one): " + factories);
+    }
+
+    return factories.toArray(new String[factories.size()]);
+}
 ```
 
 #### 4.3 SpringFactoriesLoader
@@ -115,27 +115,27 @@ EnableDiscoveryClientImportSelector的父类，调用SpringFactoriesLoader.loadF
 该类的方法loadFactoryNames，将FACTORIES_RESOURCE_LOCATION下的类添加到一个className的列表中。
 
 ```java
-    public static final String FACTORIES_RESOURCE_LOCATION = "META-INF/spring.factories";
+public static final String FACTORIES_RESOURCE_LOCATION = "META-INF/spring.factories";
 
-    public static List<String> loadFactoryNames(Class<?> factoryClass, ClassLoader classLoader) {
-        String factoryClassName = factoryClass.getName();
-        try {
-            Enumeration<URL> urls = (classLoader != null ? classLoader.getResources(FACTORIES_RESOURCE_LOCATION) :
-                    ClassLoader.getSystemResources(FACTORIES_RESOURCE_LOCATION));
-            List<String> result = new ArrayList<String>();
-            while (urls.hasMoreElements()) {
-                URL url = urls.nextElement();
-                Properties properties = PropertiesLoaderUtils.loadProperties(new UrlResource(url));
-                String factoryClassNames = properties.getProperty(factoryClassName);
-                result.addAll(Arrays.asList(StringUtils.commaDelimitedListToStringArray(factoryClassNames)));
-            }
-            return result;
+public static List<String> loadFactoryNames(Class<?> factoryClass, ClassLoader classLoader) {
+    String factoryClassName = factoryClass.getName();
+    try {
+        Enumeration<URL> urls = (classLoader != null ? classLoader.getResources(FACTORIES_RESOURCE_LOCATION) :
+                ClassLoader.getSystemResources(FACTORIES_RESOURCE_LOCATION));
+        List<String> result = new ArrayList<String>();
+        while (urls.hasMoreElements()) {
+            URL url = urls.nextElement();
+            Properties properties = PropertiesLoaderUtils.loadProperties(new UrlResource(url));
+            String factoryClassNames = properties.getProperty(factoryClassName);
+            result.addAll(Arrays.asList(StringUtils.commaDelimitedListToStringArray(factoryClassNames)));
         }
-        catch (IOException ex) {
-            throw new IllegalArgumentException("Unable to load [" + factoryClass.getName() +
-                    "] factories from location [" + FACTORIES_RESOURCE_LOCATION + "]", ex);
-        }
+        return result;
     }
+    catch (IOException ex) {
+        throw new IllegalArgumentException("Unable to load [" + factoryClass.getName() +
+                "] factories from location [" + FACTORIES_RESOURCE_LOCATION + "]", ex);
+    }
+}
 ```
 
 
@@ -144,11 +144,11 @@ EnableDiscoveryClientImportSelector的父类，调用SpringFactoriesLoader.loadF
 ** eureka包中resource下的spring.factories **
 
 ```java
-    org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-    org.springframework.cloud.netflix.eureka.config.EurekaClientConfigServerAutoConfiguration,\
-    org.springframework.cloud.netflix.eureka.config.EurekaDiscoveryClientConfigServiceAutoConfiguration,\
-    org.springframework.cloud.netflix.eureka.EurekaClientAutoConfiguration,\
-    org.springframework.cloud.netflix.ribbon.eureka.RibbonEurekaAutoConfiguration
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+org.springframework.cloud.netflix.eureka.config.EurekaClientConfigServerAutoConfiguration,\
+org.springframework.cloud.netflix.eureka.config.EurekaDiscoveryClientConfigServiceAutoConfiguration,\
+org.springframework.cloud.netflix.eureka.EurekaClientAutoConfiguration,\
+org.springframework.cloud.netflix.ribbon.eureka.RibbonEurekaAutoConfiguration
 ```
 
 EurekaClientAutoConfiguration 会初始化EurekaClientConfigBean、 EurekaInstanceConfigBean和DiscoveryClient（DiscoveryClient实际是对eurake中的DiscoveryClient的封装）
@@ -159,72 +159,72 @@ EurekaClientAutoConfiguration 会初始化EurekaClientConfigBean、 EurekaInstan
 ** EurekaClientConfigBean类 **
 
 ```java
-    @Bean
-    @ConditionalOnMissingBean(value = EurekaClientConfig.class, search = SearchStrategy.CURRENT)
-    public EurekaClientConfigBean eurekaClientConfigBean() {
-        EurekaClientConfigBean client = new EurekaClientConfigBean();
-        if ("bootstrap".equals(this.env.getProperty("spring.config.name"))) {
-            // We don't register during bootstrap by default, but there will be another
-            // chance later.
-            client.setRegisterWithEureka(false);
-        }
-        return client;
+@Bean
+@ConditionalOnMissingBean(value = EurekaClientConfig.class, search = SearchStrategy.CURRENT)
+public EurekaClientConfigBean eurekaClientConfigBean() {
+    EurekaClientConfigBean client = new EurekaClientConfigBean();
+    if ("bootstrap".equals(this.env.getProperty("spring.config.name"))) {
+        // We don't register during bootstrap by default, but there will be another
+        // chance later.
+        client.setRegisterWithEureka(false);
     }
+    return client;
+}
 ```
 
 ** EurekaInstanceConfigBean类 **
 
 ```java
-    @Bean
-    @ConditionalOnMissingBean(value = EurekaInstanceConfig.class, search = SearchStrategy.CURRENT)
-    public EurekaInstanceConfigBean eurekaInstanceConfigBean(InetUtils inetUtils) {
-        EurekaInstanceConfigBean instance = new EurekaInstanceConfigBean(inetUtils);
-        instance.setNonSecurePort(this.nonSecurePort);
-        instance.setInstanceId(getDefaultInstanceId(this.env));
+@Bean
+@ConditionalOnMissingBean(value = EurekaInstanceConfig.class, search = SearchStrategy.CURRENT)
+public EurekaInstanceConfigBean eurekaInstanceConfigBean(InetUtils inetUtils) {
+    EurekaInstanceConfigBean instance = new EurekaInstanceConfigBean(inetUtils);
+    instance.setNonSecurePort(this.nonSecurePort);
+    instance.setInstanceId(getDefaultInstanceId(this.env));
 
-        if (this.managementPort != this.nonSecurePort && this.managementPort != 0) {
-            if (StringUtils.hasText(this.hostname)) {
-                instance.setHostname(this.hostname);
-            }
-            RelaxedPropertyResolver relaxedPropertyResolver = new RelaxedPropertyResolver(env, "eureka.instance.");
-            String statusPageUrlPath = relaxedPropertyResolver.getProperty("statusPageUrlPath");
-            String healthCheckUrlPath = relaxedPropertyResolver.getProperty("healthCheckUrlPath");
-            if (StringUtils.hasText(statusPageUrlPath)) {
-                instance.setStatusPageUrlPath(statusPageUrlPath);
-            }
-            if (StringUtils.hasText(healthCheckUrlPath)) {
-                instance.setHealthCheckUrlPath(healthCheckUrlPath);
-            }
-            String scheme = instance.getSecurePortEnabled() ? "https" : "http";
-            instance.setStatusPageUrl(scheme + "://" + instance.getHostname() + ":"
-                    + this.managementPort + instance.getStatusPageUrlPath());
-            instance.setHealthCheckUrl(scheme + "://" + instance.getHostname() + ":"
-                    + this.managementPort + instance.getHealthCheckUrlPath());
+    if (this.managementPort != this.nonSecurePort && this.managementPort != 0) {
+        if (StringUtils.hasText(this.hostname)) {
+            instance.setHostname(this.hostname);
         }
-        return instance;
+        RelaxedPropertyResolver relaxedPropertyResolver = new RelaxedPropertyResolver(env, "eureka.instance.");
+        String statusPageUrlPath = relaxedPropertyResolver.getProperty("statusPageUrlPath");
+        String healthCheckUrlPath = relaxedPropertyResolver.getProperty("healthCheckUrlPath");
+        if (StringUtils.hasText(statusPageUrlPath)) {
+            instance.setStatusPageUrlPath(statusPageUrlPath);
+        }
+        if (StringUtils.hasText(healthCheckUrlPath)) {
+            instance.setHealthCheckUrlPath(healthCheckUrlPath);
+        }
+        String scheme = instance.getSecurePortEnabled() ? "https" : "http";
+        instance.setStatusPageUrl(scheme + "://" + instance.getHostname() + ":"
+                + this.managementPort + instance.getStatusPageUrlPath());
+        instance.setHealthCheckUrl(scheme + "://" + instance.getHostname() + ":"
+                + this.managementPort + instance.getHealthCheckUrlPath());
     }
+    return instance;
+}
 ```
 
 ** DiscoveryClient类 **
 
 ```java
-    @Bean
-    public DiscoveryClient discoveryClient(EurekaInstanceConfig config,
-            EurekaClient client) {
-        return new EurekaDiscoveryClient(config, client);
-    }
+@Bean
+public DiscoveryClient discoveryClient(EurekaInstanceConfig config,
+        EurekaClient client) {
+    return new EurekaDiscoveryClient(config, client);
+}
 ```
 
 #### 5.2 EurekaClient的创建
 在EurekaClientAutoConfiguration中的静态类EurekaClientConfiguration中，创建了CloudEurekaClient。
 
 ```java
-    @Bean(destroyMethod = "shutdown")
-    @ConditionalOnMissingBean(value = EurekaClient.class, search = SearchStrategy.CURRENT)
-    public EurekaClient eurekaClient(ApplicationInfoManager manager,
-            EurekaClientConfig config) {
-        return new CloudEurekaClient(manager, config, this.optionalArgs,
-                this.context);
+@Bean(destroyMethod = "shutdown")
+@ConditionalOnMissingBean(value = EurekaClient.class, search = SearchStrategy.CURRENT)
+public EurekaClient eurekaClient(ApplicationInfoManager manager,
+        EurekaClientConfig config) {
+    return new CloudEurekaClient(manager, config, this.optionalArgs,
+            this.context);
 }
 ```
 
@@ -232,23 +232,23 @@ EurekaClientAutoConfiguration 会初始化EurekaClientConfigBean、 EurekaInstan
 这个类实际继承了 DiscoveryClient（eureka-client包中的），其实spring boot中的EurekaClient最终也就是对eurekaClient（eureka-client）的封装
 
 ```java
-    public CloudEurekaClient(ApplicationInfoManager applicationInfoManager,
-                             EurekaClientConfig config,
-                             DiscoveryClientOptionalArgs args,
-                             ApplicationEventPublisher publisher) {
-        super(applicationInfoManager, config, args);
-        this.applicationInfoManager = applicationInfoManager;
-        this.publisher = publisher;
-        this.eurekaTransportField = ReflectionUtils.findField(DiscoveryClient.class, "eurekaTransport");
-        ReflectionUtils.makeAccessible(this.eurekaTransportField);
-    }
+public CloudEurekaClient(ApplicationInfoManager applicationInfoManager,
+                         EurekaClientConfig config,
+                         DiscoveryClientOptionalArgs args,
+                         ApplicationEventPublisher publisher) {
+    super(applicationInfoManager, config, args);
+    this.applicationInfoManager = applicationInfoManager;
+    this.publisher = publisher;
+    this.eurekaTransportField = ReflectionUtils.findField(DiscoveryClient.class, "eurekaTransport");
+    ReflectionUtils.makeAccessible(this.eurekaTransportField);
+}
 ```
 
 ### 6. 实例化
 spring启动的时候，调用spring的refresh（AbstractApplicationContext），fresh中会调用西面的方法来进行对imports的类进行实例化。
 
 ```java
-    org.springframework.context.annotation.ConfigurationClassParser.processImports()
+org.springframework.context.annotation.ConfigurationClassParser.processImports()
 ```
 
 参考：http://www.idouba.net/spring-cloud-source-load-eureka-client-by-annotation/
