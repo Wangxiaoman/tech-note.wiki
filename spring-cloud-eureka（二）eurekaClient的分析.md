@@ -5,17 +5,17 @@
 
 ### 1 类图
 
-![相关类图](/images/eurekaclass.png)
+![相关类图](https://github.com/Wangxiaoman/tech-note/blob/master/images/eurekaclass.png)
 
 左边的DiscoveryClient和EurekaDiscoveryClient都是spring cloud中的类，实际上就是在EurekaDiscoveryClient中封装了EurekaClient（接口），实际调用其实就是DiscoveryClient类，所以来看一下DiscoveryClient( CloudEurekaClient类继承了DiscoveryClient)。
 
 ### 2 DiscoveryClient
 
-下面是DiscoveryClient中的doc说明：
-a) Registering the instance with Eureka Server
-b) Renewal of the lease withEureka Server
-c) Cancellation of the lease from Eureka Server during shutdown
-d) Querying the list of services/instances registered with Eureka Server
+下面是DiscoveryClient中的doc说明： 
+a) Registering the instance with Eureka Server  
+b) Renewal of the lease withEureka Server  
+c) Cancellation of the lease from Eureka Server during shutdown  
+d) Querying the list of services/instances registered with Eureka Server  
 
 注册、续约、去掉无效的client、服务查询
 
