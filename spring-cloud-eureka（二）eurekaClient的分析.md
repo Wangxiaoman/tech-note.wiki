@@ -12,6 +12,7 @@
 ### 2 DiscoveryClient
 
 下面是DiscoveryClient中的doc说明： 
+
 a) Registering the instance with Eureka Server  
 b) Renewal of the lease withEureka Server  
 c) Cancellation of the lease from Eureka Server during shutdown  
