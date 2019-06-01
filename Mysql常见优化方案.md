@@ -40,6 +40,5 @@ select * from table order by rand(); -- 注意不要这么使用，如果真想�
 * 利用explain sql来优化sql
 
 * 如果确定要使用表上的某个索引，可以在sql上使用USE INDEX 或者 FORCE INDEX
-    FORCE INDEX 会指定这个SQL在所有查询下都强制走某一个索引；
 
-    USER INDEX 如果认为全表的顺序扫描更优，那么会使用全表扫描
+    FORCE INDEX 会指定这个SQL在所有查询下都强制走某一个索引；USER INDEX 如果认为全表的顺序扫描更优，那么会使用全表扫描
