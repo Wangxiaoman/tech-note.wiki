@@ -28,7 +28,6 @@ https://github.com/Qihoo360/pika/wiki/%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8
 ## pika的线程模型
 
 * pika使用多线程模型，使用多个工作线程来读写，由Blackwidow引擎保证线程安全，共有12种线程
-
 * PikaServer：主线程
 * DispatchThread ：监听端口，接收用户的连接请求
 * WorkThread：存在多个线程（根据配置 thread-num），将多个用户客户端连接中的命令封装成Task扔到ThreadPool中
