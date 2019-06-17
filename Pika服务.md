@@ -4,7 +4,7 @@ Pika是一个可持久化的大容量redis存储服务，兼容string、hash、l
 ## github地址
 https://github.com/Qihoo360/pika
 
-## 安装
+## 安装方式
 https://github.com/Qihoo360/pika/wiki/%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8
 
 ## pika整体架构图
