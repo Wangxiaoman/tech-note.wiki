@@ -39,3 +39,4 @@
  * [[零售的哲学]]
  * [[10 morning habits geniuses use to jump start their brain]]
  * [[伟大的领袖如何激励行动]]
+ * [[Pragmatic Programmer]]
