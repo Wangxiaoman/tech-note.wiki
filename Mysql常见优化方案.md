@@ -16,7 +16,11 @@
 
 * 尽量避免使用default null的字段
 
-    一反面是查询的时候会更加复杂，比如针对varchar类型的字段，empty和null的区分（实际在oracle中empty和null是等价的）；再有是null实际是需要占额外的存储空间（相对于empty来说）
+    一反面是查询的时候会更加复杂，比如针对varchar类型的字段，empty和null的区分（实际在oracle中empty和null是等价的）；
+
+    再有是null实际是需要占额外的存储空间（相对于empty来说）；
+
+    如果主键索引中有值为null，那么可能会引起主键的实效；
 
 * 拆分比较大的select和insert语句
 
