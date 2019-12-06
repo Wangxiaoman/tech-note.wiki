@@ -206,7 +206,7 @@ while (true) {
 #### 1. 启动SQL Worker
 
 ```
-	pulsar sql-worker run
+pulsar sql-worker run
 ```
 
 #### 2. 基本SQL命令
@@ -244,10 +244,10 @@ https://github.com/apache/pulsar
 
 https://blog.csdn.net/zpf_940810653842/article/details/95320943
 
-官方文档
+官方文档: 
 https://pulsar.apache.org/docs/zh-CN/standalone
 
-pulsar sql 启动
+pulsar sql: 
 http://pulsar.apache.org/docs/zh-CN/sql-getting-started/
 
 
