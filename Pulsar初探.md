@@ -1,6 +1,6 @@
 # Pulsar使用初探
 
-Pulsar 是一个多租户，服务器到服务器消息的高性能解决方案。Pulsar最初由Yahoo开发，它目前由 Apache软件基金会管理，类似kafka和rabbitMQ的结合体，能够支持多租户、流/队列的配置(可以完美支持顺序消费)、持久化(bookkeeper)等.
+Pulsar 是一个多租户，服务器到服务器消息的高性能解决方案。Pulsar最初由Yahoo开发，它目前由 Apache软件基金会管理，类似kafka和rabbitMQ的结合体，能够支持多租户、流/队列的配置(可以完美支持顺序消费)、持久化(利用bookkeeper)等.
 
 <!-- toc -->
 
