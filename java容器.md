@@ -13,6 +13,7 @@
 A collection represents a group of objects, known as its elements.  Some collections allow duplicate elements and others do not.  Some are ordered and others unordered. 
 **含义**
 集合是用来代表一组元素，有些元素允许重复有的不允许，有些有序有些无序。
+
 **Collection的类图如下**
 ![集合类图结构](https://github.com/Wangxiaoman/tech-note/blob/master/images/2.png)
 
@@ -22,6 +23,7 @@ A collection represents a group of objects, known as its elements.  Some collect
 An object that maps keys to values.  A map cannot contain duplicate keys;each key can map to at most one value.
 **含义**
 存储KV映射，key为独立且只对应一个value。
+
 **Map的类图如下**
 ![Map类图结构](https://github.com/Wangxiaoman/tech-note/blob/master/images/1.png)
 
