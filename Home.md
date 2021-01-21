@@ -11,6 +11,7 @@
  * [[Mysql 常用函数]]
  * [[Mysql对于emoji的支持]]
  * [[Mysql常见优化方案]]
+ * [[postgresql+rdkit的搭建和处理]]
 
 # NoSql
  * [[Redis配置上遇到的一些问题]]
