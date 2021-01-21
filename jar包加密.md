@@ -26,9 +26,12 @@ public class JarEncryption {
 }
 ```
 * 生成加密之后的jar包同目录下回出现xjar.go的文件，对其进行build
+```
 go build xjar.go
+```
 * build之后，会生成可执行文件xjar
 * 启动加密jar包
+```
 xjar java -jar a-x.jar --server.port=7106 --spring.profiles.active=dev
-
+```
 * 大功告成 ~
