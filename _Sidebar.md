@@ -11,16 +11,20 @@
  * [[Mysql 常用函数]]
  * [[Mysql对于emoji的支持]]
  * [[Mysql常见优化方案]]
+ * [[postgresql+rdkit的搭建和处理]]
 
 # NoSql
  * [[Redis配置上遇到的一些问题]]
  * [[Redis的数据过期策略]]
  * [[Redis常见问题]]
  * [[Redis 从库key值过期不失效问题-3.2版本以下]]
+ * [[Pika服务]]
+ * [[Pika搭建以及使用]]
 
 # Java
  * [[java容器]]
  * [[缓存服务]]
+ * [[jar包加密]]
 
 # Spring
 
