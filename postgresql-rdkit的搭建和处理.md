@@ -24,11 +24,11 @@ create extension rdkit ;
 
 3. 具体应用
 * 建表
-```
+``` sql
 create table mols(id serial primary key,SMILES text);
 ```
 * 写入数据
-```
+``` sql
 insert into mols(smiles) values('CS(=O)(=O)Nc1ccc(-c2cncc(C3=C(CCC(=O)O)CN=C3)n2)cc1');
 insert into mols(smiles) values('Cc1ccc(-c2cncc(C3=C(CC(C)n4c(CO)noc4=O)CN=C3)n2)cc1');
 insert into mols(smiles) values('CCC1=C(c2cncc(-c3ccc(S(=O)(=O)Nc4ccccc4Cl)cc3)n2)C=NC1');
