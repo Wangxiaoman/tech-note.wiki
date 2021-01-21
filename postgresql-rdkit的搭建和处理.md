@@ -42,13 +42,13 @@ insert into mols(smiles) values('CCC1=C(c2cncc(-c3ccc(NCc4cccc(Cl)c4F)cc3)n2)C=N
 insert into mols(smiles) values('CN1CCCCC1CCC1=C(c2cncc(-c3ccc(C#N)cc3)n2)C=NC1');
 ```
 * 利用rdkit计算成mol对象写入新表
-```
+``` sql
 select * into rdk_mols from (select id, mol_from_smiles(smiles::cstring) m from mols) tmp where m is not null;
 ```
 
 * 分子相关搜索
 
-```
+``` sql
 # 包含苯环的分子数量
 select count(*) from rdk_mols where m@>'c1ccccc1';
  count
