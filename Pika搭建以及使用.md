@@ -51,7 +51,7 @@ docker-compose up -d
 ## Pika的访问
 
 ### 基本命令
-基本和redis的简单命令基本一致，对于有一些命令不兼容，详情见pika的官网wiki
+基本和redis的简单命令基本一致，对于有一些命令不兼容，详情见[pika的官网wiki](https://github.com/Qihoo360/pika/wiki/pika-%E6%94%AF%E6%8C%81%E7%9A%84redis%E6%8E%A5%E5%8F%A3%E5%8F%8A%E5%85%BC%E5%AE%B9%E6%83%85%E5%86%B5)
 
 1. 通过telnet直接连接
 
