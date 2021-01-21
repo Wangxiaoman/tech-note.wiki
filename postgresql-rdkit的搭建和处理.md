@@ -4,7 +4,7 @@
 * RDKit中文教程：http://rdkit.chenzhaoqiang.com/overview.html
 
 ## 目的
-postgresql支持RDKit的整合，以实现分子结构的一些计算和搜索
+在postgresql中构建大数量的分子表，对于这些分子表利用RDKit对smiles进行处理之后，能够实现一些特定功能的分子查询和计算。比如查询分子库中带有苯环的分子，对于某个小分子进行相似性搜索
 
 ## postgresql+rdkit的安装
 1. 使用docker进行安装
