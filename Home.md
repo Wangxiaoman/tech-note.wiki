@@ -13,7 +13,7 @@
  * [[Mysql对于emoji的支持]]
  * [[Mysql常见优化方案]]
  * [[postgresql+rdkit的搭建和处理]]
- * [[postgresql rdkit 相关场景搜索]]
+ * [[postgresql+rdkit 相关场景搜索]]
 
 # NoSql
  * [[Redis配置上遇到的一些问题]]
