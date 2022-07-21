@@ -29,17 +29,7 @@ create table mols(id serial primary key,SMILES text);
 ```
 * 写入数据
 ``` sql
-insert into mols(smiles) values('CS(=O)(=O)Nc1ccc(-c2cncc(C3=C(CCC(=O)O)CN=C3)n2)cc1');
-insert into mols(smiles) values('Cc1ccc(-c2cncc(C3=C(CC(C)n4c(CO)noc4=O)CN=C3)n2)cc1');
-insert into mols(smiles) values('CCC1=C(c2cncc(-c3ccc(S(=O)(=O)Nc4ccccc4Cl)cc3)n2)C=NC1');
-insert into mols(smiles) values('CC(C)(CC1=C(c2cncc(-c3ccc(C#N)cc3)n2)C=NC1)C1=C(c2ccccc2)COC1=O');
-insert into mols(smiles) values('Clc1ccc(-c2cncc(C3=C(CCCCBr)CN=C3)n2)cc1');
-insert into mols(smiles) values('CCC1=C(c2cncc(-c3ccc(OCC=Cc4ccccc4)cc3)n2)C=NC1');
-insert into mols(smiles) values('CC(=O)OCCC1=C(c2cncc(-c3ccc(F)cc3)n2)C=NC1');
-insert into mols(smiles) values('FC(F)(F)CC1=C(c2cncc(-c3ccc(Br)cc3)n2)C=NC1');
-insert into mols(smiles) values('CCCOC(=O)c1ccc(-c2cncc(C3=C(CC)CN=C3)n2)cc1');
-insert into mols(smiles) values('CCC1=C(c2cncc(-c3ccc(NCc4cccc(Cl)c4F)cc3)n2)C=NC1');
-insert into mols(smiles) values('CN1CCCCC1CCC1=C(c2cncc(-c3ccc(C#N)cc3)n2)C=NC1');
+insert into mols(smiles) values('Cc1cc(C)cc(N(Cc2ccc(CO)cc2)c2cc(C(=O)N3CCCC3)n(C)c2)c1');
 ```
 * 利用rdkit计算成mol对象写入新表
 ``` sql
@@ -61,8 +51,7 @@ select * from rdk_mols where m@>'c1[o,s]ncn1'::qmol;
 # 搜索结果如下
  id |                           m                          
 ----+-------------------------------------------------------
-  3 | Cc1ccc(-c2cncc(C3=C(CC(C)n4c(CO)noc4=O)CN=C3)n2)cc1
- 50 | Cc1ccc(-c2cncc(C3=C(CC(C)(C)COc4nc(C)no4)CN=C3)n2)cc1
+  3 | Cc1cc(C)cc(N(Cc2ccc(CO)cc2)c2cc(C(=O)N3CCCC3)n(C)c2)c1
 (2 rows)
  
  
